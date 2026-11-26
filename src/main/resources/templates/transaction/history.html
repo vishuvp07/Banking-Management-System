@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Transaction history | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+<main class="main-content">
+    <header class="topbar">
+        <div><span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Transaction history</h1></div>
+        <div class="avatar">DB</div>
+    </header>
+    <section class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Account</th>
+                    <th>Type</th>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t:${transactions}">
+                    <td th:text="${t.account.accountNumber}"></td>
+                    <td th:text="${t.type}"></td>
+                    <td th:text="${t.description}"></td>
+                    <td th:text="${'₹ '+t.amount}"></td>
+                    <td th:text="${#temporals.format(t.timestamp,'dd MMM yyyy HH:mm')}"></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(transactions)}">
+                    <td colspan="5">No transactions found.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

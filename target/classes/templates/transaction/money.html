@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Account transaction | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-page">
+
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Account transaction</h1>
+        </div>
+        <div class="avatar">DB</div>
+    </header>
+
+    <section class="panel form-panel narrow">
+
+        <h3 th:text="${action == 'deposit' ? 'Deposit money' : 'Withdraw money'}">
+            Transaction
+        </h3>
+
+        <p class="muted" th:text="${account.accountNumber}"></p>
+
+        <p>
+            Available balance:
+            <b th:text="${'₹ ' + account.balance}"></b>
+        </p>
+
+        <!-- Error message -->
+        <div th:if="${error}"
+             style="background:#fff0f0;
+                        color:#c62828;
+                        padding:14px;
+                        border-radius:8px;
+                        margin-bottom:18px;
+                        border:1px solid #ffcaca;">
+
+            <strong>Transaction failed</strong>
+
+            <p th:text="${error}" style="margin:6px 0 0;"></p>
+        </div>
+
+        <!-- Transaction form -->
+        <form method="post"
+              th:action="@{'/transactions/' + ${action} + '/' + ${account.id}}">
+
+            <label>Amount (₹)</label>
+
+            <input type="number"
+                   name="amount"
+                   min="0.01"
+                   step="0.01"
+                   th:value="${amount}"
+                   placeholder="Enter amount"
+                   required>
+
+            <button class="primary"
+                    type="submit"
+                    th:text="${action == 'deposit' ? 'Confirm deposit' : 'Confirm withdrawal'}">
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>

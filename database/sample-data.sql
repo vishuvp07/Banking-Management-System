@@ -1,0 +1,2 @@
+-- Register a user through /register, then promote that user to ADMIN if needed:
+-- UPDATE users SET role='ADMIN' WHERE email='admin@example.com';

@@ -1,0 +1,9 @@
+document.addEventListener('click',function(e){
+ const btn=e.target.closest('[data-toggle]');
+ if(btn){const input=document.getElementById(btn.dataset.toggle);if(input){const show=input.type==='password';input.type=show?'text':'password';btn.setAttribute('aria-label',show?'Hide password':'Show password');btn.innerHTML=show?'<svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 10.6a2 2 0 002.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0112 5c6.5 0 10 7 10 7a15 15 0 01-3.1 3.8M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.3 0 2.5-.3 3.5-.7"/></svg>':'<svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>'; }
+ }
+});
+const forgot=document.getElementById('forgotForm');
+if(forgot)forgot.addEventListener('submit',async e=>{e.preventDefault();const box=document.getElementById('forgotResult');try{const r=await fetch('/api/auth/forgot-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('forgotEmail').value})});const d=await r.json();box.hidden=false;box.textContent=r.ok?d.message+' Demo token: '+d.demoToken:d.message;}catch(err){box.hidden=false;box.textContent='Unable to process request.';}});
+const reset=document.getElementById('resetForm');
+if(reset)reset.addEventListener('submit',async e=>{e.preventDefault();const box=document.getElementById('resetResult');try{const r=await fetch('/api/auth/reset-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('resetEmail').value,token:document.getElementById('resetToken').value,newPassword:document.getElementById('newPassword').value})});const d=await r.json();box.hidden=false;box.textContent=d.message||'Password updated';if(r.ok)box.classList.add('success');}catch(err){box.hidden=false;box.textContent='Unable to process request.';}});

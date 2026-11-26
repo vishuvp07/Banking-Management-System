@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Profile | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-page">
+
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>My Profile</h1>
+        </div>
+        <div class="avatar">DB</div>
+    </header>
+
+    <section class="panel form-panel">
+
+        <div class="panel-head">
+            <h3>Personal Information</h3>
+            <span class="muted">Manage your contact details</span>
+        </div>
+
+        <!-- Success Message -->
+        <div th:if="${param.updated}"
+             style="padding:12px; margin-bottom:15px; border-radius:8px;
+                    background:#dcfce7; color:#166534;">
+            Profile updated successfully!
+        </div>
+
+        <form method="post" th:action="@{/customer/profile}">
+
+            <!-- CSRF Security Token -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <!-- Full Name -->
+            <label>Full Name</label>
+            <input type="text"
+                   id="fullName"
+                   name="fullName"
+                   th:value="${profile.fullName}"
+                   disabled
+                   required>
+
+            <!-- Phone Number -->
+            <label>Phone Number</label>
+            <input type="text"
+                   id="phone"
+                   name="phone"
+                   th:value="${profile.phone}"
+                   disabled
+                   required>
+
+            <!-- Address -->
+            <label>Address</label>
+            <textarea id="address"
+                      name="address"
+                      disabled
+                      th:text="${profile.address}"></textarea>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; gap:12px; margin-top:24px; align-items:center;">
+
+                <!-- Edit Button -->
+                <button type="button"
+                        id="editBtn"
+                        class="primary"
+                        onclick="enableEditing()"
+                        style="width:auto; padding:10px 22px; font-size:14px;">
+                    Edit Profile
+                </button>
+
+                <!-- Save Button -->
+                <button type="submit"
+                        id="saveBtn"
+                        class="primary"
+                        style="display:none; width:auto; padding:10px 22px; font-size:14px;">
+                    Save Changes
+                </button>
+
+                <!-- Cancel Button -->
+                <button type="button"
+                        id="cancelBtn"
+                        onclick="cancelEditing()"
+                        style="display:none; width:auto; padding:10px 22px; font-size:14px;">
+                    Cancel
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script>
+
+    function enableEditing() {
+
+        document.getElementById("fullName").disabled = false;
+        document.getElementById("phone").disabled = false;
+        document.getElementById("address").disabled = false;
+
+        document.getElementById("editBtn").style.display = "none";
+        document.getElementById("saveBtn").style.display = "inline-block";
+        document.getElementById("cancelBtn").style.display = "inline-block";
+
+    }
+
+    function cancelEditing() {
+
+        window.location.href = "/customer/profile";
+
+    }
+
+</script>
+
+</body>
+</html>

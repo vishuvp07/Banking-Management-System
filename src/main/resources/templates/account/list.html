@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My accounts | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+<main class="main-content">
+    <header class="topbar">
+        <div><span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>My accounts</h1></div>
+        <div class="avatar">DB</div>
+    </header>
+    <div class="page-actions"><a class="primary" href="/accounts/open">＋ Open new account</a></div>
+    <section class="account-grid">
+        <article class="account-card" th:each="a:${accounts}"><span class="eyebrow">DIGITAL BANKING</span>
+            <h3 th:text="${a.type}+' ACCOUNT'"></h3>
+            <p class="muted" th:text="${a.accountNumber}"></p><strong class="account-balance"
+                                                                      th:text="${'₹ '+a.balance}"></strong><span
+                    class="status" th:text="${a.status}"></span>
+            <div class="account-actions"><a th:href="@{'/transactions/deposit/'+${a.id}}">Deposit</a><a
+                    th:href="@{'/transactions/withdraw/'+${a.id}}">Withdraw</a></div>
+        </article>
+        <div class="empty-state" th:if="${#lists.isEmpty(accounts)}">No accounts found. Open a savings or current
+            account.
+        </div>
+    </section>
+</main>
+</body>
+</html>

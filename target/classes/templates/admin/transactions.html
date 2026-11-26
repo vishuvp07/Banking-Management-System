@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Transaction review | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/layout :: adminSidebar}"></div>
+<main class="main-content">
+    <header class="topbar">
+        <div><span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Transaction review</h1></div>
+        <div class="avatar">DB</div>
+    </header>
+    <section class="panel">
+        <form method="get" action="/admin/transactions" class="filter-form"><select name="type">
+            <option value="">All types</option>
+            <option>DEPOSIT</option>
+            <option>WITHDRAW</option>
+            <option>TRANSFER_IN</option>
+            <option>TRANSFER_OUT</option>
+        </select><input type="date" name="from"><input type="date" name="to">
+            <button class="primary">Filter</button>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Account</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t:${transactions}">
+                    <td th:text="${t.account.accountNumber}"></td>
+                    <td th:text="${t.account.customer.fullName}"></td>
+                    <td th:text="${t.type}"></td>
+                    <td th:text="${'₹ '+t.amount}"></td>
+                    <td th:text="${#temporals.format(t.timestamp,'dd MMM yyyy HH:mm')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

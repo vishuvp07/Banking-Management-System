@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Transfer money | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Transfer money</h1>
+        </div>
+        <div class="avatar">DB</div>
+    </header>
+
+    <section class="panel form-panel narrow">
+
+        <h3>Move money between accounts</h3>
+
+        <!-- Error Message -->
+        <div th:if="${error}"
+             class="alert alert-danger"
+             role="alert"
+             style="padding: 12px 16px; margin-bottom: 18px;
+                    border-radius: 8px; background: #fee2e2;
+                    color: #991b1b; border: 1px solid #fecaca;">
+            <strong>Transfer unsuccessful!</strong>
+            <p th:text="${error}" style="margin: 5px 0 0;"></p>
+        </div>
+
+        <form method="post" th:action="@{/transactions/transfer}">
+
+            <!-- CSRF Security Token -->
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <label>From account</label>
+
+            <select name="fromAccount" required>
+                <option value="">Select source account</option>
+
+                <option th:each="a : ${accounts}"
+                        th:value="${a.accountNumber}"
+                        th:text="${a.accountNumber + ' · ' + a.type + ' · ₹' + a.balance}"
+                        th:selected="${a.accountNumber == fromAccount}">
+                </option>
+            </select>
+
+            <label>To account number</label>
+
+            <input type="text"
+                   name="toAccount"
+                   th:value="${toAccount}"
+                   required
+                   placeholder="Enter destination account number">
+
+            <label>Amount (₹)</label>
+
+            <input type="number"
+                   name="amount"
+                   th:value="${amount}"
+                   min="0.01"
+                   step="0.01"
+                   required
+                   placeholder="Enter transfer amount">
+
+            <button class="primary" type="submit">
+                Transfer securely
+            </button>
+
+        </form>
+
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,5 @@
+com\sprint\bank\service\CustomerServiceTest.class
+com\sprint\bank\service\UserServiceTest.class
+com\sprint\bank\service\AdminServiceTest.class
+com\sprint\bank\service\AccountServiceTest.class
+com\sprint\bank\service\TransactionServiceTest.class

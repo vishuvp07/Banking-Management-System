@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin dashboard | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="app-page">
+
+<!-- Admin Sidebar -->
+<div th:replace="~{fragments/layout :: adminSidebar}"></div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Admin dashboard</h1>
+        </div>
+        <div class="avatar">DB</div>
+    </header>
+
+    <div class="stats">
+
+        <article class="stat-card">
+            <span>Total customers</span>
+            <strong th:text="${#lists.size(customers)}">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Total accounts</span>
+            <strong th:text="${#lists.size(accounts)}">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <span>Recent transactions</span>
+            <strong th:text="${#lists.size(transactions)}">0</strong>
+        </article>
+
+    </div>
+
+    <div class="admin-links">
+        <a href="/admin/customers">Manage customers →</a>
+
+        <a href="/admin/accounts">Manage accounts →</a>
+
+        <a href="/admin/transactions">Review transactions →</a>
+    </div>
+
+</main>
+
+</body>
+</html>

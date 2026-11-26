@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>All accounts | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/layout :: adminSidebar}"></div>
+<main class="main-content">
+    <header class="topbar">
+        <div><span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>All accounts</h1></div>
+        <div class="avatar">DB</div>
+    </header>
+    <section class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Account</th>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Update status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="a:${accounts}">
+                    <td th:text="${a.accountNumber}"></td>
+                    <td th:text="${a.customer.fullName}"></td>
+                    <td th:text="${a.type}"></td>
+                    <td th:text="${'₹ '+a.balance}"></td>
+                    <td th:text="${a.status}"></td>
+                    <td>
+                        <form method="post" th:action="@{'/admin/accounts/'+${a.id}+'/status'}" class="inline-form">
+                            <select name="status">
+                                <option value="ACTIVE">ACTIVE</option>
+                                <option value="FROZEN">FROZEN</option>
+                                <option value="CLOSED">CLOSED</option>
+                            </select>
+                            <button class="small-primary">Save</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

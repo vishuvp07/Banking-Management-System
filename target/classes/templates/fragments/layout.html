@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- CUSTOMER SIDEBAR -->
+<nav th:fragment="sidebar" class="sidebar">
+
+    <a class="brand" href="/customer/dashboard">
+        <span class="brand-mark">D</span>
+        <span>Digital <b>Banking</b></span>
+    </a>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <a href="/customer/dashboard">▦ <span>Overview</span></a>
+    <a href="/accounts">▣ <span>My Accounts</span></a>
+    <a href="/accounts/open">＋ <span>Open Account</span></a>
+    <a href="/transactions/transfer">⇄ <span>Transfer</span></a>
+    <a href="/transactions/history">◷ <span>Transactions</span></a>
+    <a href="/customer/profile">◎ <span>My Profile</span></a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout">↪ <span>Sign out</span></button>
+    </form>
+
+</nav>
+
+
+<!-- ADMIN SIDEBAR -->
+<nav th:fragment="adminSidebar" class="sidebar">
+
+    <a class="brand" href="/admin/dashboard">
+        <span class="brand-mark">D</span>
+        <span>Digital <b>Banking</b></span>
+    </a>
+
+    <div class="nav-label">ADMIN WORKSPACE</div>
+
+    <a href="/admin/dashboard">▦ <span>Overview</span></a>
+    <a href="/admin/customers">♙ <span>Manage Customers</span></a>
+    <a href="/admin/accounts">▣ <span>Manage Accounts</span></a>
+    <a href="/admin/transactions">◷ <span>Transactions</span></a>
+
+    <form th:action="@{/logout}" method="post">
+        <button class="logout">↪ <span>Sign out</span></button>
+    </form>
+
+</nav>
+
+</body>
+</html>

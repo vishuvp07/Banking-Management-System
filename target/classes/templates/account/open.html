@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Open an account | Digital Banking</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="app-page">
+<div th:replace="~{fragments/layout :: sidebar}"></div>
+<main class="main-content">
+    <header class="topbar">
+        <div><span class="eyebrow blue">DIGITAL BANKING</span>
+            <h1>Open an account</h1></div>
+        <div class="avatar">DB</div>
+    </header>
+    <section class="panel form-panel narrow"><h3>Choose your account type</h3>
+        <p class="muted">Select the account you want to open.</p>
+        <form method="post" th:action="@{/accounts/open}"><label>Account type</label><select name="type" required>
+            <option value="SAVINGS">Savings account</option>
+            <option value="CURRENT">Current account</option>
+        </select>
+            <button class="primary">Create account</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>
